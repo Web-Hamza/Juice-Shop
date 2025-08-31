@@ -1,0 +1,71 @@
+<header >
+  <nav class="navbar navbar-expand-lg navbar-light w-100">
+    <div class="container-fluid" >
+      <a class="navbar-brand" href="#">
+        <img src="img/juice-removebg-preview.png" alt="Logo" class="header-logo">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+              aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link fs-5" href="#">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle fs-5" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Products & Menu</a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="#">Fruit Juices</a></li>
+              <li><a class="dropdown-item" href="#">Vegetable Juices</a></li>
+              <li><a class="dropdown-item" href="#">Smoothies</a></li>
+              <li><a class="dropdown-item" href="#">Chocolate Drinks</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link fs-5" href="#">About</a></li>
+          <li class="nav-item"><a class="nav-link fs-5" href="#">Contact</a></li>
+          <li class="nav-item"><a class="nav-link fs-5" href="#">Feedback</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ================================
+     Bootstrap CSS & JS
+     ================================ -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ================================
+     Font Awesome Icons
+     ================================ -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<!-- ================================
+     Custom CSS
+     ================================ -->
+<link rel="stylesheet" href="css/styles.css">
+
+<!-- ================================
+     AOS (Animate On Scroll) CSS & JS
+     ================================ -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS
+  AOS.init();
+</script>
+
+<!-- ================================
+     jQuery for Loading Header & Footer
+     ================================ -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" 
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" 
+        crossorigin="anonymous"></script>
+<!-- Note: The second jQuery include is redundant; one is enough -->
+<script>
+  // Load header and footer from separate HTML files
+  $(function(){
+    $("#header").load("header.html");
+    $("#footer").load("footer.html");
+  });
+</script>
