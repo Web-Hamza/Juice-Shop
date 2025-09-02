@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/contact.css">
+
+<script src="js/bootstrap.min.js"></script>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+  <div id="header"></div>
+
+  <div id="map"></div>
+  <div class="message-btn" id="openForm">✉</div>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="form-popup" id="contactForm">
+    <button class="btn-close" id="closeForm"></button>
+    <div class="container cont">
+      <div class="form-container">
+        <div class="left-container">
+          <div class="left-inner-container">
+            <h2>Let's Chat</h2>
+            <p>Whether you have a question, want to start a project or simply want to connect.</p>
+            <br>
+            <p>Feel free to send me a message in the contact form</p>
+          </div>
+        </div>
+        <div class="right-container">
+          <div class="right-inner-container">
+            <form id="contactUsForm" action="#">
+              <h2 class="lg-view">Contact Us</h2>
+              <h2 class="sm-view">Let's Chat</h2>
+              <p>* Required</p>
+              <div class="social-container">
+                <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+                <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+              <input type="text" id="name" placeholder="Name *" required />
+              <input type="email" id="email" placeholder="Email *" required />
+              <input type="text" id="company" placeholder="Company" />
+              <input type="tel" id="phone" placeholder="Phone *" required />
+              <textarea rows="4" id="message" placeholder="Message *" required></textarea>
+               <p id="formMessage" style="color:red; margin-top:10px;"></p>
+              <button type="submit">Submit</button>
+            </form>
+           
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    // Initialize map
+    const map = L.map('map').setView([24.8607, 67.0011], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors' }).addTo(map);
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(pos => {
+        map.setView([pos.coords.latitude, pos.coords.longitude], 13);
+        L.marker([pos.coords.latitude, pos.coords.longitude]).addTo(map).bindPopup("You are here!").openPopup();
+      });
+    }
+
+    // Show/hide form logic
+    const openBtn = document.getElementById("openForm");
+    const closeBtn = document.getElementById("closeForm");
+    const popup = document.getElementById("contactForm");
+    const overlay = document.getElementById("overlay");
+
+    openBtn.addEventListener("click", () => {
+      popup.classList.add("show");
+      overlay.classList.add("show");
+    });
+    closeBtn.addEventListener("click", () => {
+      popup.classList.remove("show");
+      overlay.classList.remove("show");
+    });
+    overlay.addEventListener("click", () => {
+      popup.classList.remove("show");
+      overlay.classList.remove("show");
+    });
+
+    // Form Validation
+    document.getElementById("contactUsForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const errorMsg = document.getElementById("formMessage");
+
+      // Name: Only letters and spaces
+      const namePattern = /^[A-Za-z\s]{3,}$/;
+      // Email: Valid email
+     const emailPattern = /^[A-Za-z][A-Za-z0-9._%+-]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+      // Phone: 10-15 digits
+      const phonePattern = /^[0-9]{10,15}$/;
+
+      if (!namePattern.test(name)) {
+        errorMsg.textContent = "Please enter a valid name (at least 3 letters).";
+        return;
+      }
+      if (!emailPattern.test(email)) {
+        errorMsg.textContent = "Please enter a valid email address.";
+        return;
+      }
+      if (!phonePattern.test(phone)) {
+        errorMsg.textContent = "Phone number should be between 10-15 digits.";
+        return;
+      }
+      if (message.length < 5) {
+        errorMsg.textContent = "Message should be at least 5 characters.";
+        return;
+      }
+
+      errorMsg.style.color = "green";
+      errorMsg.textContent = "Form submitted successfully!";
+      this.reset();
+    });
+  </script>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script>
+  $(function () { 
+    $('#header').load('header.html');
+    $('#footer').load('footer.html');
+  });
+</script>
+
+</body>
+</html>

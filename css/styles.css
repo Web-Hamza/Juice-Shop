@@ -5,7 +5,7 @@
 }
 
 body{
-    background-image: url('../img/fruit-8380618_1280.jpg'); 
+    background-image: url('../img/main.jpg'); 
     background-size: cover;    
     background-position: center;  
     background-attachment: fixed; 
@@ -104,3 +104,89 @@ main{
     #orderMessage {
   z-index: 2000;
 }
+
+/* form  */
+
+.contact-container {
+  max-width: 900px;
+  margin: auto;
+  margin-bottom: 50px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgb(0 0 0 / 0.1);
+  display: flex;
+  overflow: hidden;
+}
+.left-container {
+  background-color: #050505; /* Bootstrap primary */
+  color: white;
+  padding: 40px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.left-container h2 {
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+.left-container p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+.right-container {
+  flex: 1;
+  padding: 40px;
+}
+.right-container h2 {
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: #212529;
+}
+.social-container {
+  margin-bottom: 20px;
+}
+.social-container a {
+  font-size: 1.3rem;
+  color: #000000;
+  margin-right: 15px;
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+input, textarea {
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  width: 100%;
+  resize: none;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+input:focus, textarea:focus {
+  border-color: #fafafa;
+  outline: none;
+  box-shadow: 0 0 8px rgba(35, 36, 37, 0.25);
+}
+button[type="submit"] {
+  background-color: #000000;
+  border: none;
+  color: white;
+  font-size: 1.1rem;
+  padding: 12px;
+  width: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+button[type="submit"]:hover {
+  background-color: #ffffff;
+}
+#formMessage {
+  margin-top: 10px;
+  font-weight: 600;
+  min-height: 24px;
+}
+
+/* form end  */
+
