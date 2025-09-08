@@ -9,6 +9,7 @@ body{
     background-size: cover;    
     background-position: center;  
     background-attachment: fixed; 
+    padding-top: 100px;
 }
 
 html {
@@ -17,6 +18,7 @@ html {
 
 
 /* Header */
+
 header{
   display: flex;
   align-items: center;
@@ -24,6 +26,7 @@ header{
   top: 0;
   left: 0;
   right: 0;
+  margin-bottom: 100px;
   z-index: 1000;
   background: rgba(255,255,255,0.95); /* Slight transparency for bg image */
   padding: 10px 0;
@@ -41,7 +44,6 @@ header{
 /* Main Styles */
 
 main{
-  margin-top: 100px; /* Adjust based on header height */
   padding: 20px;
 }
 
@@ -177,10 +179,15 @@ button[type="submit"] {
   width: 100%;
   border-radius: 6px;
   cursor: pointer;
+  font-weight:700;
+  border: 1px solid transparent;
   transition: background-color 0.3s ease;
 }
 button[type="submit"]:hover {
   background-color: #ffffff;
+  border: 1px solid black;
+  color: black;
+  font-weight:700;
 }
 #formMessage {
   margin-top: 10px;
